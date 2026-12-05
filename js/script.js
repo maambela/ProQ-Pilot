@@ -2131,7 +2131,49 @@ document.addEventListener('DOMContentLoaded', () => {
         initScrollAnimations();
         initHeroAnimations();
     }
+    initMobileBrandMarquee();
 });
+
+function initMobileBrandMarquee() {
+    const mobileQuery = window.matchMedia('(max-width: 760px)');
+    document.querySelectorAll('.brands-section .brands-grid').forEach(grid => {
+        const cards = Array.from(grid.children);
+        if (!cards.length) return;
+
+        const viewport = document.createElement('div');
+        viewport.className = 'brands-marquee-viewport';
+        grid.before(viewport);
+        viewport.append(grid);
+
+        const update = () => {
+            grid.querySelectorAll('[data-brand-clone]').forEach(clone => clone.remove());
+            grid.classList.toggle('brands-marquee', mobileQuery.matches);
+            if (!mobileQuery.matches) return;
+
+            cards.forEach(card => {
+                const clone = card.cloneNode(true);
+                clone.dataset.brandClone = '';
+                clone.setAttribute('aria-hidden', 'true');
+                clone.inert = true;
+                grid.append(clone);
+            });
+            measure();
+        };
+
+        const measure = () => {
+            if (!mobileQuery.matches) return;
+            const clone = grid.querySelector('[data-brand-clone]');
+            if (!clone) return;
+            const distance = clone.getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+            grid.style.setProperty('--brand-loop-distance', `${-distance}px`);
+            grid.style.setProperty('--brand-loop-duration', `${distance / 28}s`);
+        };
+
+        new ResizeObserver(measure).observe(viewport);
+        mobileQuery.addEventListener('change', update);
+        update();
+    });
+}
 
 function initMobileAutoScrollRails() {
     const mobileQuery = window.matchMedia('(max-width: 768px)');

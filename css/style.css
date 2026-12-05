@@ -12290,3 +12290,83 @@ html body .main-header .nav-links a:focus-visible {
         transition: none !important;
     }
 }
+
+/* Align shared mobile footers with the upper content containers. */
+@media (max-width: 760px) {
+    body .site-footer {
+        width: 100% !important;
+        margin-inline: auto !important;
+        padding: 0 0 10px !important;
+    }
+
+    body .site-footer .footer-shell {
+        width: min(100% - 28px, 390px) !important;
+        margin-inline: auto;
+    }
+
+    .brands-section {
+        margin-top: 20px !important;
+    }
+}
+
+@media (max-width: 420px) {
+    body .site-footer .footer-shell {
+        width: min(100% - 22px, 372px) !important;
+    }
+}
+
+/* One continuous mobile row; retain the existing glass cards and desktop grid. */
+.brands-marquee-viewport {
+    display: contents;
+}
+
+@media (min-width: 761px) {
+    .brands-grid [data-brand-clone] {
+        display: none;
+    }
+}
+
+@keyframes brand-marquee-loop {
+    to { transform: translate3d(var(--brand-loop-distance), 0, 0); }
+}
+
+@media (max-width: 760px) {
+    .brands-marquee-viewport {
+        display: block;
+        overflow: hidden;
+        padding-block: 6px;
+    }
+
+    .brands-section .brands-grid.brands-marquee {
+        display: flex !important;
+        flex-wrap: nowrap;
+        justify-content: flex-start !important;
+        gap: 9px !important;
+        animation: brand-marquee-loop var(--brand-loop-duration, 60s) linear infinite;
+        will-change: transform;
+    }
+
+    .brands-section .brands-grid.brands-marquee .brand-card {
+        flex: 0 0 calc((100% - 18px) / 3);
+        width: calc((100% - 18px) / 3) !important;
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+}
+
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+    .brands-marquee-viewport {
+        overflow-x: auto;
+    }
+
+    .brands-section .brands-grid.brands-marquee {
+        animation: none;
+        will-change: auto;
+    }
+
+    .brands-marquee [data-brand-clone] {
+        display: none;
+    }
+}
