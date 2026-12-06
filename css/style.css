@@ -7844,14 +7844,14 @@ color: #d8d8d8;
 
 .procurement-scroll-stage .license-promo-strip {
     display: grid;
-    grid-template-columns: minmax(260px, 0.42fr) minmax(520px, 1fr);
-    gap: 42px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
     align-items: start;
     padding: 0;
 }
 
 .procurement-scroll-stage .license-promo-copy h2 {
-    max-width: 420px;
+    max-width: 620px;
     margin-top: 10px;
     font-size: clamp(1.18rem, 1.7vw, 1.58rem);
     line-height: 1.12;
@@ -7859,6 +7859,9 @@ color: #d8d8d8;
 
 .procurement-scroll-stage .license-promo-items {
     align-self: center;
+    width: 100%;
+    max-width: 720px;
+    justify-self: start;
 }
 
 .procurement-scroll-stage .license-promo-items a {
@@ -12289,6 +12292,18 @@ html body .main-header .nav-links a:focus-visible {
         animation: none !important;
         transition: none !important;
     }
+}
+
+/* Match the compact 90% browser view within the desktop procurement section.
+   Compensate viewport-based heights so they retain their screen proportions. */
+@media (min-width: 1181px) {
+    .welcome-page .procurement-scroll-stage {
+        zoom: 0.9;
+        grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+        --category-image-height: clamp(350px, 46.6667vh, 480px);
+        --procurement-image-height: clamp(430px, 97.7778vh, 740px);
+    }
+
 }
 
 /* Align shared mobile footers with the upper content containers. */
