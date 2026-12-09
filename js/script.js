@@ -466,7 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (/\b(keyboard|combo keyboard|wireless combo)\b/.test(text)) return 'keyboards';
         if (/\b(monitor|display|fhd|qhd|uhd|4k)\b/.test(text) && !/\b(laptop|notebook|macbook)\b/.test(text) && !isLaptop(product)) return 'monitors';
         if (/\b(webcam|web cam|conference camera|headset|headphone|earbud|mouse pad|mousepad|wrist rest|desk mat|external ssd|external hdd|portable ssd|flash drive|memory card|hdmi cable|displayport cable|usb cable)\b/.test(text)) return 'accessories';
-        return 'hidden-unwanted';
+        return product.supplier_source === 'Manual' || !product.supplier_source ? 'accessories' : 'hidden-unwanted';
     };
 
     const productHasImage = (product) => Boolean(product.image_url && String(product.image_url).trim() !== '');
@@ -516,7 +516,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let selectedCategory = null;
     let searchQuery = '';
     const STORE_PRODUCTS_CACHE_KEY = 'proqPilotStoreProductsCache:v3';
-    const STORE_PRODUCTS_CACHE_MAX_AGE = 30 * 60 * 1000;
     let storeProductImageWarmSet = new Set();
 
     function readStoreProductsCache() {
@@ -594,16 +593,11 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!productGrid) return;
 
         const cached = !force ? readStoreProductsCache() : null;
-        const hasFreshCache = cached && Date.now() - (cached.savedAt || 0) < STORE_PRODUCTS_CACHE_MAX_AGE;
 
         if (cached) {
             hydrateStoreProducts(cached.products, { fromCache: true });
         } else {
             productGrid.innerHTML = '<p class="loading-text">Initializing store modules...</p>';
-        }
-
-        if (hasFreshCache) {
-            return;
         }
 
         try {

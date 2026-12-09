@@ -2977,7 +2977,7 @@ function getStoreProductCategory(product) {
     // Genuinely sellable peripherals that were only hidden because nothing ever classified them —
     // the rules above deliberately hide junk, but these simply fell through to the catch-all.
     if (/\b(webcam|web cam|conference camera|headset|headphone|earbud|mouse pad|mousepad|wrist rest|desk mat|external ssd|external hdd|portable ssd|flash drive|memory card|hdmi cable|displayport cable|usb cable)\b/.test(text)) return 'accessories';
-    return 'hidden-unwanted';
+    return product.supplier_source === 'Manual' || !product.supplier_source ? 'accessories' : 'hidden-unwanted';
 }
 
 function shouldHideStoreApiProduct(product) {
@@ -3103,6 +3103,7 @@ app.get('/api/v1/products', async (req, res, next) => {
                     p.warehouse_price,
                     p.quantity,
                     p.brand,
+                    p.supplier_source,
                     'Electronics' as product_type,
                     p.status,
                     p.is_active,
@@ -3186,8 +3187,8 @@ app.post('/api/v1/products', async (req, res, next) => {
         for (const product of products) {
             const [result] = await connection.query(
                 `INSERT INTO products
-                    (product_number, product_name, description, price, warehouse_price, quantity, status, is_active, updated_at)
-                 VALUES (?, ?, ?, ?, ?, ?, 'approved', 1, NOW())`,
+                    (product_number, product_name, description, price, warehouse_price, quantity, supplier_source, status, is_active, updated_at)
+                 VALUES (?, ?, ?, ?, ?, ?, 'Manual', 'approved', 1, NOW())`,
                 [
                     product.product_number,
                     product.product_name,
