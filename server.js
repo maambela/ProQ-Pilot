@@ -3218,6 +3218,13 @@ app.post('/api/v1/products', async (req, res, next) => {
                 console.error('[Manual Products API] Rollback failed:', rollbackError.message);
             }
         }
+        if (error.code === 'ER_DUP_ENTRY') {
+            return next(new AppError('A product with this product number already exists. Use a unique product number and try again.', 409));
+        }
+        console.error('[Manual Products API] Save failed:', {
+            code: error.code || 'UNKNOWN',
+            message: error.message
+        });
         next(error);
     } finally {
         if (connection) connection.release();
