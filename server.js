@@ -3187,7 +3187,7 @@ app.post('/api/v1/products', async (req, res, next) => {
             const [result] = await connection.query(
                 `INSERT INTO products
                     (product_number, product_name, description, price, warehouse_price, quantity, status, is_active, updated_at)
-                 VALUES (?, ?, ?, ?, ?, ?, NULL, 1, NOW())`,
+                 VALUES (?, ?, ?, ?, ?, ?, 'approved', 1, NOW())`,
                 [
                     product.product_number,
                     product.product_name,
@@ -4185,7 +4185,7 @@ app.get('/api/v1/products/:id', async (req, res, next) => {
         const connection = await db.getConnection();
         try {
             // Only fetch products that are visible to customers:
-            // 1. Manual products (status IS NULL) AND active
+            // 1. Manual products (approved) AND active
             // 2. Approved Core API products (status = 'approved') AND active
             const [products] = await connection.query(
                 `SELECT p.*, (
